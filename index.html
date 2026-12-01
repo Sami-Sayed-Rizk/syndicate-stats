@@ -80,7 +80,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .b3{width:240px;height:240px;background:#2563EB;top:35%;left:38%;animation-duration:22s;opacity:.22}
 @keyframes drift{to{transform:translate(60px,-40px) scale(1.15)}}
 .glass{background:rgba(255,255,255,.52);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px rgba(11,61,33,.14),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;padding:20px;margin-bottom:18px}
-.mgrid{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.mgrid{display:grid;grid-template-columns:minmax(440px,max-content) minmax(0,1fr);gap:18px}
 .seg{display:inline-flex;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:4px;gap:4px}
 .seg button{font-family:inherit;border:0;background:transparent;padding:9px 16px;border-radius:11px;font-weight:700;color:var(--muted);cursor:pointer;transition:.25s}
 .seg button.on{background:linear-gradient(135deg,var(--g2),var(--g3));color:#fff;box-shadow:0 6px 14px rgba(31,122,58,.35)}
@@ -164,6 +164,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .dcard b.t{font-size:14px;margin-bottom:2px}
 .dcard > span.t{display:block}
 .item{align-items:center}
+
+/* ===== تبويبات قابلة للالتفاف على الموبايل + توسيع القائمة اليمنى ===== */
+@media(max-width:820px){
+  .tabs{display:grid !important;grid-template-columns:repeat(3,1fr);width:100%;overflow:visible;gap:4px;padding:6px}
+  .tab{white-space:normal !important;line-height:1.35;padding:10px 6px;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;min-height:52px;word-break:normal;overflow-wrap:anywhere}
+  .mgrid{grid-template-columns:1fr !important}
+}
+@media(min-width:821px){
+  .tab{white-space:normal;line-height:1.35}
+}
+
+/* ===== قائمة البحث: كل اسم في سطر واحد من أوله، والعرض يكفي الاسم كاملاً ===== */
+.mgrid .list .item{min-width:0}
+.mgrid .list .item .t,
+.mgrid .list .item .t.short,
+.mgrid .list .item .t.long{display:block;white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;text-align:start !important;flex:1 1 auto;min-width:0;line-height:1.6}
+.mgrid .list .item .c{flex-shrink:0}
+@media(max-width:820px){.mgrid{grid-template-columns:minmax(0,1fr) !important}}
 </style>
 </head>
 <body>
@@ -519,7 +537,7 @@ function renderMap(){
 function renderList(){
   const items = listItems().filter(i=>i.label.includes(mapQ));
   document.getElementById('mList').innerHTML = items.length ? items.map(i=>`
-    <div class="item ${i.k===mapSel?'on':''}" data-k="${i.k}"><span class="t${longName(i.label)}" title="${i.label}">${splitName(i.label)}</span><span class="c">${fmt(i.c)}</span></div>`).join('')
+    <div class="item ${i.k===mapSel?'on':''}" data-k="${i.k}"><span class="t short" title="${i.label}">${i.label}</span><span class="c">${fmt(i.c)}</span></div>`).join('')
     : '<div class="empty">لا توجد نتائج</div>';
   document.querySelectorAll('#mList .item').forEach(el=>el.onclick=()=>go(mapMode, el.dataset.k));
   const on = document.querySelector('#mList .item.on'); if(on) on.scrollIntoView({block:'nearest'});

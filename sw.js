@@ -1,4 +1,4 @@
-const CACHE = 'syndicate-stats-v9';
+const CACHE = 'syndicate-stats-v11';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
